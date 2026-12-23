@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shkrelinuri.github.io/sitemap.xml
