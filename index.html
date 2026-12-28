@@ -49,14 +49,24 @@
       .links a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; text-underline-offset: 5px; }
       .links .main { padding: 0 24px; background: var(--acid); color: var(--ink); text-decoration: none; }
       .links .main:hover { background: var(--paper); }
-      .links a:not(.main):hover, li a:hover { color: var(--acid); }
+      .links a:not(.main):hover, .list a:hover, .all a:hover { color: var(--acid); }
       h2 { margin: clamp(56px, 9vw, 104px) 0 18px; font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
       ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-      li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4px 32px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
-      li a { font-size: clamp(21px, 2.6vw, 28px); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; text-decoration: none; }
+      h3 { margin: 0 0 12px; font-size: clamp(28px, 3.6vw, 42px); font-weight: 800; line-height: 1.05; letter-spacing: -.035em; }
       li p { margin: 0; color: var(--muted); }
+      .work li { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: 24px 48px; align-items: center; padding: clamp(32px, 5vw, 56px) 0; border-bottom: 1px solid var(--line); }
+      .work p { max-width: 34em; margin-top: 10px; }
+      .work p:first-of-type { color: var(--paper); }
+      .work .tech { margin-top: 16px; color: var(--acid); font-size: 15px; font-weight: 600; }
+      .work .links { margin-top: 18px; }
+      .shot { display: block; overflow: hidden; background: #1c1e18; }
+      .shot img { display: block; width: 100%; height: auto; }
+      .list li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4px 32px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
+      .list a { font-size: clamp(21px, 2.6vw, 28px); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; text-decoration: none; }
+      .all { margin: 26px 0 0; }
+      .all a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; text-underline-offset: 5px; }
       footer { margin-top: 56px; color: var(--muted); font-size: 15px; }
-      @media (max-width: 640px) { li { grid-template-columns: minmax(0, 1fr); } }
+      @media (max-width: 760px) { .work li, .list li { grid-template-columns: minmax(0, 1fr); } }
     </style>
   </head>
   <body>
@@ -69,16 +79,60 @@
           <a href="https://github.com/shkrelinuri">GitHub: shkrelinuri</a>
           <a href="mailto:nurishkreli5@gmail.com">nurishkreli5@gmail.com</a>
         </div>
-        <h2>Projects on GitHub</h2>
-        <ul>
-        <li><a href="https://github.com/shkrelinuri/face-analysis">FaceScore</a><p>Measures a face from a front and a side photo and compares it with published averages. React, TypeScript and MediaPipe. <a style="font-size:inherit;font-weight:600;letter-spacing:0;text-decoration:underline;text-underline-offset:4px;color:var(--acid)" href="/facescore/">Try it in your browser</a></p></li>
-        <li><a href="https://github.com/shkrelinuri/Chess-game">Endgame Chess</a><p>Play against Stockfish or a live opponent. Next.js, Socket.IO and Capacitor. <a style="font-size:inherit;font-weight:600;letter-spacing:0;text-decoration:underline;text-underline-offset:4px;color:var(--acid)" href="/chess/">Play it in your browser</a></p></li>
-        <li><a href="https://github.com/shkrelinuri/chess-talent-estimator">Chess Talent Estimator</a><p>A quiz of tactical puzzles that estimates a playing level. Next.js, Supabase and chess.js. <a style="font-size:inherit;font-weight:600;letter-spacing:0;text-decoration:underline;text-underline-offset:4px;color:var(--acid)" href="/chess-quiz/">Try it in your browser</a></p></li>
-        <li><a href="https://github.com/shkrelinuri/Online-store">Online Store</a><p>Clothing shop with stock by size, orders and an owner side. React, Express and MongoDB. <a style="font-size:inherit;font-weight:600;letter-spacing:0;text-decoration:underline;text-underline-offset:4px;color:var(--acid)" href="/store/">Try it in your browser</a></p></li>
-        <li><a href="https://github.com/shkrelinuri/proxy-provider">Proxy Provider</a><p>Customer and admin dashboards with billing and usage metering. React, Node.js, Redis and Stripe.</p></li>
-        <li><a href="https://github.com/shkrelinuri/resume-score-app">Resume Score</a><p>Scores a resume and suggests improvements. Next.js.</p></li>
-        <li><a href="https://github.com/shkrelinuri/murlan-pro-max">Murlan Pro</a><p>Online version of the Albanian card game Murlan, in progress. Flutter, Node.js and Socket.IO.</p></li>
+        <h2>Projects you can try now</h2>
+        <ul class="work">
+        <li>
+          <a class="shot" href="/store/" tabindex="-1" aria-hidden="true"><img src="/portfolio/projects/online-store/1.webp" alt="" width="1600" height="739" loading="lazy"></a>
+          <div>
+            <h3>Online Store</h3>
+            <p>A clothing shop that works from both sides. Customers filter, order and follow their delivery. The owner packs orders, edits products and watches the stock.</p>
+            <p>Stock is counted for each colour in each size, and two people can’t buy the same last piece. The demo runs the same shop rules as the server, inside your browser.</p>
+            <p class="tech">React, Express, MongoDB, Stripe</p>
+            <div class="links"><a class="main" href="/store/">Visit the shop</a><a href="https://github.com/shkrelinuri/Online-store">Code</a></div>
+          </div>
+        </li>
+        <li>
+          <a class="shot" href="/chess/" tabindex="-1" aria-hidden="true"><img src="/portfolio/projects/chess-game/1.webp" alt="" width="1600" height="739" loading="lazy"></a>
+          <div>
+            <h3>Endgame Chess</h3>
+            <p>Play chess against Stockfish at three strengths, or against a live opponent online. The same code builds for the web, iOS and Android.</p>
+            <p>In online games the server checks every move and runs both clocks, so a changed browser can’t cheat. The engine runs in a background thread and keeps the board smooth.</p>
+            <p class="tech">Next.js, TypeScript, Socket.IO, Stockfish</p>
+            <div class="links"><a class="main" href="/chess/">Play a game</a><a href="https://github.com/shkrelinuri/Chess-game">Code</a></div>
+          </div>
+        </li>
+        <li>
+          <a class="shot" href="/facescore/" tabindex="-1" aria-hidden="true"><img src="/portfolio/projects/facescore/1.webp" alt="" width="1600" height="739" loading="lazy"></a>
+          <div>
+            <h3>FaceScore</h3>
+            <p>Takes 74 measurements of a face from one front and one side photo, compares them with published studies and explains every number.</p>
+            <p>The photos are analysed on your own device. The app corrects a tilted head and the stretch of a close selfie, and says openly which values it can’t score.</p>
+            <p class="tech">React, TypeScript, MediaPipe, Supabase</p>
+            <div class="links"><a class="main" href="/facescore/">Try it with a photo</a><a href="https://github.com/shkrelinuri/face-analysis">Code</a></div>
+          </div>
+        </li>
+        <li>
+          <a class="shot" href="/chess-quiz/" tabindex="-1" aria-hidden="true"><img src="/portfolio/projects/chess-estimator/1.webp" alt="" width="1600" height="739" loading="lazy"></a>
+          <div>
+            <h3>Chess Talent Estimator</h3>
+            <p>Ten checkmate puzzles, then an estimated rating band and a breakdown of what you solved.</p>
+            <p>Built as a small product, with accounts and a paid breakdown unlocked by a license key that the server checks.</p>
+            <p class="tech">Next.js, Supabase, chess.js</p>
+            <div class="links"><a class="main" href="/chess-quiz/">Take the quiz</a><a href="https://github.com/shkrelinuri/chess-talent-estimator">Code</a></div>
+          </div>
+        </li>
         </ul>
+        <h2>More projects</h2>
+        <ul class="list">
+          <li><a href="https://github.com/shkrelinuri/proxy-provider">Proxy Provider</a><p>Platform for selling proxy access: customer dashboard, admin panel, Stripe billing and usage limits counted in Redis. Runs with one Docker command. React, Node.js, MongoDB, Redis.</p></li>
+          <li><a href="https://github.com/shkrelinuri/resume-score-app">Resume Score</a><p>Upload a resume as a PDF and get a score with an assessment. A license key unlocks the detailed suggestions. Next.js.</p></li>
+          <li><a href="https://shkrelinuri-purify.vercel.app">Purity</a><p>Habit tracker with streaks, daily check-ins and a Quran reader. Works without an account and installs on a phone. Next.js, TypeScript.</p></li>
+          <li><a href="https://github.com/shkrelinuri/profitness-app">Lotus Fitness Gym</a><p>Website and installable app for a gym in Tirana. Next.js, TypeScript.</p></li>
+          <li><a href="https://blerdent-website.vercel.app">Blerdent</a><p>Concept website for a dental clinic in Lezhë.</p></li>
+          <li><a href="https://beauty-krijimi.vercel.app">Beauty Krijimi</a><p>Concept website for a beauty salon in Shkodër.</p></li>
+          <li><a href="https://github.com/shkrelinuri/murlan-pro-max">Murlan Pro</a><p>The Albanian card game Murlan, online. At an early stage. Flutter, Node.js, Socket.IO.</p></li>
+        </ul>
+        <p class="all"><a href="https://github.com/shkrelinuri?tab=repositories">All my code on GitHub</a></p>
       </main>
       <footer>Nuri Shkreli, 2026</footer>
     </div>
