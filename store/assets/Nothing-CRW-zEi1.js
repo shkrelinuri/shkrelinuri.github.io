@@ -1,0 +1,1 @@
+import{i as e,u as t}from"./use-title-VlwULr6D.js";var n=e();function r({title:e=`This page does not exist`,children:r}){return n.jsxs(`section`,{className:`page narrow`,children:[n.jsx(`h1`,{children:e}),n.jsx(`p`,{className:`lead`,children:r??`The address may be old or mistyped.`}),n.jsx(t,{className:`main`,to:`/shop`,children:`See all pieces`})]})}export{r as t};
