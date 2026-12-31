@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Finder</title>
+  <link rel="canonical" href="https://shkrelinuri.github.io/aifinder/">
+  <meta name="description" content="Describe what you want to do and get the AI tools that fit, with prices, limits and a side by side comparison.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='7' cy='7' r='5' fill='none' stroke='%230b6b4f' stroke-width='2.4'/%3E%3Cpath d='m11 11 4 4' stroke='%230b6b4f' stroke-width='2.4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1><a href="#">AI Finder</a></h1>
+    <button type="button" class="plain" id="show-saved"></button>
+  </header>
+
+  <main>
+    <form id="ask" role="search">
+      <label for="sentence">What do you want to do?</label>
+      <textarea id="sentence" rows="2" maxlength="300" placeholder="Make short clips from my long videos, free, on my phone"></textarea>
+    </form>
+    <p id="examples">Try: <button type="button">video with a voiceover and music, under $30</button> <button type="button">something like ChatGPT but private</button> <button type="button">website for my gym, no coding</button></p>
+
+    <section id="understood" aria-label="What was understood">
+      <div class="line"><span class="label">Tasks</span><span id="tasks"></span>
+        <select id="add-task" aria-label="Add a task"></select></div>
+      <div class="line"><span class="label">Only show</span><span id="limits"></span></div>
+      <div class="line"><label class="label" for="budget">Budget</label><span>$ <input id="budget" inputmode="decimal" maxlength="5" autocomplete="off"> a month</span></div>
+    </section>
+
+    <section id="kit" hidden></section>
+
+    <div class="bar">
+      <p id="count" role="status"></p>
+      <label>Sort by <select id="sort"><option value="fit">best fit</option><option value="price">price</option><option value="name">name</option></select></label>
+    </div>
+    <ol id="results"></ol>
+    <div id="none" hidden></div>
+    <button type="button" id="more" hidden></button>
+  </main>
+
+  <section id="compare" hidden aria-labelledby="compare-title">
+    <div class="bar"><h2 id="compare-title">Side by side</h2><button type="button" class="plain" id="clear-compare">Clear</button></div>
+    <div class="scroll"><table id="table"></table></div>
+  </section>
+
+  <footer>
+    <p id="about"></p>
+    <details>
+      <summary>Suggest a tool or report a wrong price</summary>
+      <form id="suggest">
+        <label for="suggestion" class="hidden">Your message</label>
+        <textarea id="suggestion" name="suggestion" rows="3" required maxlength="1000"></textarea>
+        <button type="submit">Send</button> <span id="sent" role="status"></span>
+      </form>
+    </details>
+  </footer>
+
+  <div id="tray" hidden><span id="tray-text"></span> <button type="button" id="open-compare">Compare</button></div>
+
+  <script src="js/tools.js"></script>
+  <script src="js/match.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
