@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory</title>
+  <link rel="canonical" href="https://shkrelinuri.github.io/inventory/">
+  <meta name="description" content="A small stock list that runs in the browser. Track quantities, see what is running low and keep a history of every change.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%230056b3' d='M1 2h14v3H1zm0 5h14v3H1zm0 5h9v3H1z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 data-text="title">Inventory</h1>
+    <select id="lang" aria-label="Language">
+      <option value="en">English</option>
+      <option value="it">Italiano</option>
+      <option value="sq">Shqip</option>
+    </select>
+  </header>
+
+  <p id="sample" class="sample"><span data-text="sample"></span> <button type="button" class="plain" id="start-empty" data-text="startEmpty"></button></p>
+
+  <div class="page">
+    <nav>
+      <ul id="views"></ul>
+      <h2 data-text="categories"></h2>
+      <ul id="categories"></ul>
+      <form id="category-form">
+        <label class="hidden" for="new-category" data-text="newCategory"></label>
+        <input id="new-category" name="category" maxlength="40" autocomplete="off">
+        <button type="submit" aria-label="Add category">+</button>
+      </form>
+    </nav>
+
+    <main>
+      <div class="top">
+        <h2 id="heading"></h2>
+        <button type="button" class="plain" id="remove-category" data-text="removeCategory"></button>
+      </div>
+      <p id="summary"></p>
+
+      <div class="tools">
+        <input type="search" id="search" autocomplete="off">
+        <button type="button" class="main" id="add" data-text="add"></button>
+      </div>
+
+      <table id="table">
+        <thead>
+          <tr>
+            <th data-sort="name"><button type="button" data-text="name"></button></th>
+            <th data-sort="category" class="wide"><button type="button" data-text="category"></button></th>
+            <th data-sort="quantity" class="amount"><button type="button" data-text="quantity"></button></th>
+            <th data-sort="min" class="right wide"><button type="button" data-text="min"></button></th>
+            <th data-sort="value" class="right wide"><button type="button" data-text="value"></button></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="nothing" class="nothing" hidden></p>
+
+      <footer>
+        <span id="storage"></span>
+        <span class="files">
+          <button type="button" class="plain" id="import" data-text="importCsv"></button>
+          <button type="button" class="plain" id="export" data-text="exportCsv"></button>
+        </span>
+        <input type="file" id="file" accept=".csv,text/csv" hidden>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="item-dialog" aria-labelledby="item-title">
+    <form id="item-form" novalidate>
+      <h2 id="item-title"></h2>
+      <label><span data-text="name"></span><input name="name" maxlength="80" autocomplete="off"></label>
+      <label><span data-text="type"></span><input name="type" maxlength="80" autocomplete="off"></label>
+      <label><span data-text="category"></span><input name="category" maxlength="40" list="category-options" autocomplete="off"></label>
+      <datalist id="category-options"></datalist>
+      <div class="pair">
+        <label><span data-text="quantity"></span><input name="quantity" inputmode="decimal" autocomplete="off"></label>
+        <label><span data-text="unit"></span><input name="unit" maxlength="12" autocomplete="off"></label>
+      </div>
+      <div class="pair">
+        <label><span data-text="min"></span><input name="min" inputmode="decimal" autocomplete="off"></label>
+        <label><span data-text="price"></span><input name="price" inputmode="decimal" autocomplete="off"></label>
+      </div>
+      <p class="help" data-text="minHelp"></p>
+      <p class="error" id="item-error" role="alert"></p>
+      <div class="buttons">
+        <button type="submit" class="main" data-text="save"></button>
+        <button type="button" data-close data-text="cancel"></button>
+        <button type="button" class="plain danger" id="item-remove" data-text="remove"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="stock-dialog" aria-labelledby="stock-title">
+    <form id="stock-form" novalidate>
+      <h2 id="stock-title"></h2>
+      <p id="stock-now"></p>
+      <div class="pair">
+        <label><span data-text="amount"></span><input name="amount" inputmode="decimal" autocomplete="off"></label>
+        <label><span data-text="note"></span><input name="note" maxlength="80" autocomplete="off"></label>
+      </div>
+      <p class="error" id="stock-error" role="alert"></p>
+      <div class="buttons">
+        <button type="submit" value="in" data-text="stockIn"></button>
+        <button type="submit" value="out" data-text="stockOut"></button>
+      </div>
+    </form>
+    <h3 data-text="history"></h3>
+    <ol id="moves"></ol>
+    <button type="button" class="plain" data-close data-text="close"></button>
+  </dialog>
+
+  <div id="toast" role="status" hidden><span id="toast-text"></span> <button type="button" id="undo" data-text="undo"></button></div>
+
+  <script src="js/text.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
